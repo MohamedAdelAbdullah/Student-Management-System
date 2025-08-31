@@ -1,0 +1,46 @@
+﻿@model Student
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Add New Student</h1>
+</div>
+
+<br />
+<hr />
+<br />
+@* //validation *@
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Create">@*//creat{post}*@
+
+    <div class="form-group mt-5">
+    <label asp-for="Name" class="form-label"></label>@*//display name*@
+    <input asp-for="Name" class="form-control" />@*//input*@
+    </div>
+    <div class="form-group mt-5">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div class="form-group mt-5">
+        <label asp-for="Salary" class="form-label"></label>
+        <input asp-for="Salary" class="form-control" />
+    </div>
+    <div class="form-group mt-5">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <div class="form-group mt-5">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="d-flex justify-content-center gap-3 m-5">
+        <input type="submit" value="Add Student" class="btn btn-success" /><br />
+        @* <a asp-controller="Student" asp-action="Index" class="btn btn-secondary">submit</a> *@
+        <a asp-controller="Student" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+    <div class="form-group mt-5">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-items="ViewBag._Departments" asp-for="DepartmentId" class="form-control">
+            <option value=""> -- Select Department --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+</form>
